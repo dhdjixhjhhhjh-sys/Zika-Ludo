@@ -1,3 +1,4 @@
+
 name: Build Zika APK
 
 on:
@@ -24,6 +25,19 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+
+      - name: Restore original project
+        run: |
+          unzip -q Zika_Ludo_Full_Project_Source.zip -d /tmp/zika-source
+          test -d /tmp/zika-source/zika_ludo
+          cp -a /tmp/zika-source/zika_ludo/. .
+
+      - name: Verify project files
+        run: |
+          test -f lib/main.dart
+          test -f lib/screens/login_screen.dart
+          test -f lib/screens/zika_home.dart
+          test -f pubspec.yaml
 
       - name: Create Android files
         run: flutter create --platforms=android --org com.zika.app .
